@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Ayuda — gestion_usuarios</title><style>
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Tahoma,sans-serif;margin:0;padding:24px 30px 36px;color:#1a1a1a;font-size:14px;line-height:1.75;background:#fff}
+h1{font-size:19px;color:#0d47a1;border-bottom:2px solid #1565c0;padding-bottom:8px;margin:0 0 18px}
+h2{font-size:12px;font-weight:700;color:#1565c0;margin:22px 0 5px;text-transform:uppercase;letter-spacing:.06em}
+p{margin:0 0 9px}ul,ol{margin:3px 0 10px;padding-left:20px}li{margin-bottom:3px}b{color:#0d47a1}
+.tip{background:#e3f2fd;border-left:4px solid #1565c0;padding:9px 14px;margin:12px 0;border-radius:0 3px 3px 0}
+.warn{background:#fff3e0;border-left:4px solid #e65100;padding:9px 14px;margin:12px 0;border-radius:0 3px 3px 0}
+.ok{background:#e8f5e9;border-left:4px solid #2e7d32;padding:9px 14px;margin:12px 0;border-radius:0 3px 3px 0}
+kbd{background:#f0f0f0;border:1px solid #bbb;border-radius:3px;padding:1px 6px;font-size:12px;font-family:monospace}
+.pie{color:#999;font-size:11px;margin-top:28px;padding-top:10px;border-top:1px solid #eee}
+</style></head><body><h1>Gestión de Usuarios</h1>
+<p>Pantalla exclusiva del Administrador. Aquí se crean y gestionan todas las cuentas de acceso, sin importar el perfil.</p>
+<h2>Crear un usuario</h2>
+<ul>
+<li><b>Nombre de usuario</b> — identificador único de acceso al sistema.</li>
+<li><b>Email</b> — también debe ser único.</li>
+<li><b>Contraseña</b> — obligatoria en el alta; el indicador muestra si cumple los requisitos mínimos.</li>
+<li><b>Rol</b> — determina a qué pantallas tiene acceso el usuario.</li>
+<li><b>Cuenta activa</b> — si está desmarcada, el usuario no puede iniciar sesión aunque exista en el sistema.</li>
+</ul>
+<h2>Diferencia entre roles</h2>
+<ul>
+<li><b>ADMIN</b> — acceso total.</li>
+<li><b>TUTOR</b> — tutor docente del centro. Gestiona estudiantes y formaciones.</li>
+<li><b>TUTOR_EMPRESA</b> — tutor externo. Registra faltas y califica.</li>
+<li><b>ESTUDIANTE</b> — consulta su propia formación y puede valorar la empresa.</li>
+</ul>
+<h2>Desactivar sin borrar</h2>
+<p>Para bloquear temporalmente a un usuario (baja temporal, cambio de curso…), edítalo y desmarca <b>Cuenta activa</b>. Puedes reactivarlo cuando sea necesario sin perder su historial.</p>
+<div class="warn">Nombre de usuario y email son únicos. Comprueba el listado antes de crear un usuario nuevo para evitar duplicados.</div><p class="pie">Sistema de Gestión de Formaciones en Empresa · CIFP La Laboral · DAM 2025–2026</p></body></html>

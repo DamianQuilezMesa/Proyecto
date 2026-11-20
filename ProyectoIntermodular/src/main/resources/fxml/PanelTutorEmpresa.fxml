@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@../styles/Styles.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.damianquilezmesa.proyectointermodular.controller.PanelTutorEmpresaController">
+  <top>
+    <HBox styleClass="background" alignment="CENTER_LEFT" spacing="20">
+      <padding><Insets top="14" bottom="14" left="20" right="20"/></padding>
+      <Label text="Panel Tutor de Empresa" textFill="WHITE" style="-fx-font-size:18;-fx-font-weight:bold;"/>
+      <HBox HBox.hgrow="ALWAYS"/>
+      <Label fx:id="lblBienvenida" textFill="#cce5ff" style="-fx-font-size:13;"/>
+      <Button text="?" onAction="#mostrarAyuda"
+              style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-size:16;-fx-font-weight:bold;-fx-border-color:white;-fx-border-radius:50;-fx-min-width:28;-fx-min-height:28;-fx-cursor:hand;"/>
+      <Button text="Cerrar sesión" onAction="#logout" styleClass="background"
+              textFill="WHITE" style="-fx-border-color:white;-fx-border-radius:4;"/>
+    </HBox>
+  </top>
+  <center>
+    <VBox alignment="CENTER" spacing="10">
+      <padding><Insets top="30" bottom="30" left="300" right="300"/></padding>
+      <Label text="Acciones disponibles" style="-fx-font-size:14;-fx-text-fill:#555;-fx-font-weight:bold;"/>
+      <Button text="Registro de _Faltas"   onAction="#irRegistroFaltas"
+              prefWidth="280" prefHeight="38" styleClass="btnGreen" mnemonicParsing="true">
+        <font><Font name="Segoe UI" size="13"/></font>
+      </Button>
+      <Button text="_Calificar Estudiante" onAction="#irCalificacion"
+              prefWidth="280" prefHeight="38" styleClass="btnGreen" mnemonicParsing="true">
+        <font><Font name="Segoe UI" size="13"/></font>
+      </Button>
+      <Button text="Ver _Formaciones"      onAction="#irGestionFormaciones"
+              prefWidth="280" prefHeight="38" styleClass="btnGreen" mnemonicParsing="true">
+        <font><Font name="Segoe UI" size="13"/></font>
+      </Button>
+      <Separator/>
+      <Button text="_Informes y PDF"       onAction="#irInformes"
+              prefWidth="280" prefHeight="38" mnemonicParsing="true"
+              style="-fx-background-color:#1565C0;-fx-text-fill:white;-fx-background-radius:4;-fx-cursor:hand;">
+        <font><Font name="Segoe UI" size="13"/></font>
+      </Button>
+      <Button text="Mi _Perfil"            onAction="#irMiPerfil"
+              prefWidth="280" prefHeight="38" mnemonicParsing="true"
+              style="-fx-background-color:#1565C0;-fx-text-fill:white;-fx-background-radius:4;-fx-cursor:hand;">
+        <font><Font name="Segoe UI" size="13"/></font>
+      </Button>
+    </VBox>
+  </center>
+</BorderPane>

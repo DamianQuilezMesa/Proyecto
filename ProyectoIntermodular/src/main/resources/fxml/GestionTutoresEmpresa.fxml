@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import com.damianqm.tarea3adt.componentes.CampoPassword?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@../styles/Styles.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.damianquilezmesa.proyectointermodular.controller.GestionTutoresEmpresaController">
+  <top>
+    <HBox styleClass="background" alignment="CENTER_LEFT" spacing="16">
+      <padding><Insets top="12" bottom="12" left="20" right="20"/></padding>
+      <Button text="← Volver" onAction="#volver" styleClass="background"
+              textFill="WHITE" style="-fx-border-color:white;-fx-border-radius:4;"/>
+      <Label text="Gestión de Tutores de Empresa" textFill="WHITE"
+             style="-fx-font-size:17;-fx-font-weight:bold;"/>
+            <Button text="?" onAction="#mostrarAyuda" style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-size:16;-fx-font-weight:bold;-fx-border-color:white;-fx-border-radius:50;-fx-min-width:28;-fx-min-height:28;-fx-cursor:hand;" />
+    </HBox>
+  </top>
+  <left>
+    <VBox spacing="10" prefWidth="300" styleClass="background">
+      <padding><Insets top="20" bottom="20" left="16" right="16"/></padding>
+      <Label text="ID:" textFill="WHITE"/>
+      <Label fx:id="lblId" textFill="#ffe082" style="-fx-font-size:12;"/>
+      <Label text="Nombre *" textFill="WHITE"/>
+      <TextField fx:id="txtNombre" promptText="Nombre"/>
+      <Label text="Apellidos *" textFill="WHITE"/>
+      <TextField fx:id="txtApellidos" promptText="Apellidos"/>
+      <Label text="Email *" textFill="WHITE"/>
+      <TextField fx:id="txtEmail" promptText="Email"/>
+      <Label text="Usuario *" textFill="WHITE"/>
+      <TextField fx:id="txtUsuario" promptText="Nombre de usuario"/>
+      <Label text="Contraseña" textFill="WHITE"/>
+      <CampoPassword fx:id="txtPassword"/>
+      <Label text="Cargo" textFill="WHITE"/>
+      <TextField fx:id="txtCargo" promptText="Cargo en la empresa"/>
+      <Label text="Empresa *" textFill="WHITE"/>
+      <ComboBox fx:id="cbEmpresa" prefWidth="270"/>
+      <HBox spacing="8">
+        <Button text="Guardar" onAction="#guardar" prefWidth="100" styleClass="btnGreen"
+                textFill="WHITE" style="-fx-font-size:13;"/>
+        <Button text="Limpiar" onAction="#limpiar" prefWidth="80"
+                style="-fx-background-color:white;"/>
+      </HBox>
+      <Button text="Eliminar seleccionado" onAction="#eliminar" prefWidth="180"
+              style="-fx-background-color:#e53935;-fx-text-fill:white;-fx-font-size:12;"/>
+    </VBox>
+  </left>
+  <center>
+    <VBox>
+      <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
+      <TableView fx:id="tablaTutores" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colId"        text="ID"       prefWidth="50"/>
+          <TableColumn fx:id="colNombre"    text="Nombre"   prefWidth="120"/>
+          <TableColumn fx:id="colApellidos" text="Apellidos" prefWidth="140"/>
+          <TableColumn fx:id="colCargo"     text="Cargo"    prefWidth="120"/>
+          <TableColumn fx:id="colEmpresa"   text="Empresa"  prefWidth="160"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+      </TableView>
+    </VBox>
+  </center>
+</BorderPane>

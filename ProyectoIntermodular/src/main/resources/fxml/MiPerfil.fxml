@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.damianqm.tarea3adt.componentes.CampoPassword?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@../styles/Styles.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.damianquilezmesa.proyectointermodular.controller.MiPerfilController">
+  <top>
+    <HBox styleClass="background" alignment="CENTER_LEFT" spacing="16">
+      <padding><Insets top="12" bottom="12" left="20" right="20"/></padding>
+      <Button text="← Volver" onAction="#volver" styleClass="background"
+              textFill="WHITE" style="-fx-border-color:white;-fx-border-radius:4;"/>
+      <Label text="Mi Perfil" textFill="WHITE" style="-fx-font-size:17;-fx-font-weight:bold;"/>
+      <Button text="?" onAction="#mostrarAyuda"
+              style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-size:16;-fx-font-weight:bold;-fx-border-color:white;-fx-border-radius:50;-fx-min-width:28;-fx-min-height:28;-fx-cursor:hand;"/>
+    </HBox>
+  </top>
+  <center>
+    <VBox alignment="CENTER" spacing="14">
+      <padding><Insets top="30" bottom="30" left="280" right="280"/></padding>
+      <Label text="Datos de la cuenta" style="-fx-font-size:15;-fx-font-weight:bold;-fx-text-fill:#1565C0;"/>
+
+      <GridPane hgap="14" vgap="10">
+        <Label text="Usuario:" style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="lblUsuario" style="-fx-text-fill:#555;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Rol:" style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="lblRol" style="-fx-text-fill:#555;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Email:" style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="lblEmail" style="-fx-text-fill:#555;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+      </GridPane>
+
+      <Separator/>
+      <Label text="Datos modificables" style="-fx-font-size:13;-fx-font-weight:bold;-fx-text-fill:#1565C0;"/>
+
+      <Label text="Nombre *" style="-fx-text-fill:#333;"/>
+      <TextField fx:id="txtNombre" prefWidth="340" promptText="Nombre"/>
+      <Label text="Apellidos *" style="-fx-text-fill:#333;"/>
+      <TextField fx:id="txtApellidos" prefWidth="340" promptText="Apellidos"/>
+      <Label text="Teléfono" style="-fx-text-fill:#333;"/>
+      <TextField fx:id="txtTelefono" prefWidth="340" promptText="(opcional)"/>
+      <Label text="Nueva contraseña" style="-fx-text-fill:#333;"/>
+      <CampoPassword fx:id="cpPassword" prefWidth="340"/>
+
+      <Button text="Guardar cambios" onAction="#guardar" prefWidth="200" prefHeight="36"
+              styleClass="btnGreen" textFill="WHITE" style="-fx-font-size:13;"/>
+    </VBox>
+  </center>
+</BorderPane>

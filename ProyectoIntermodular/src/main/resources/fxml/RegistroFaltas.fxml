@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@../styles/Styles.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.damianquilezmesa.proyectointermodular.controller.RegistroFaltasController">
+  <top>
+    <HBox styleClass="background" alignment="CENTER_LEFT" spacing="16">
+      <padding><Insets top="12" bottom="12" left="20" right="20"/></padding>
+      <Button text="← Volver" onAction="#volver" styleClass="background"
+              textFill="WHITE" style="-fx-border-color:white;-fx-border-radius:4;"/>
+      <Label text="Registro de Faltas de Asistencia" textFill="WHITE"
+             style="-fx-font-size:17;-fx-font-weight:bold;"/>
+            <Button text="?" onAction="#mostrarAyuda" style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-size:16;-fx-font-weight:bold;-fx-border-color:white;-fx-border-radius:50;-fx-min-width:28;-fx-min-height:28;-fx-cursor:hand;" />
+    </HBox>
+  </top>
+  <left>
+    <VBox spacing="12" prefWidth="280" styleClass="background">
+      <padding><Insets top="20" bottom="20" left="16" right="16"/></padding>
+      <Label text="Formación *" textFill="WHITE"/>
+      <ComboBox fx:id="cbFormacion" prefWidth="255"/>
+      <Label text="Fecha *" textFill="WHITE"/>
+      <DatePicker fx:id="dpFecha" prefWidth="255"/>
+      <Label text="Tipo de falta *" textFill="WHITE"/>
+      <ComboBox fx:id="cbTipo" prefWidth="255"/>
+      <CheckBox fx:id="chkJustificada" text="Justificada" style="-fx-text-fill:white;"/>
+      <Label text="Observaciones" textFill="WHITE"/>
+      <TextField fx:id="txtObservaciones" promptText="Observaciones (opcional)"/>
+      <HBox spacing="8">
+        <Button text="Registrar" onAction="#registrar" prefWidth="110" styleClass="btnGreen"
+                textFill="WHITE" style="-fx-font-size:13;"/>
+        <Button text="Limpiar" onAction="#limpiar" prefWidth="80"
+                style="-fx-background-color:white;"/>
+      </HBox>
+      <Button text="Eliminar seleccionada" onAction="#eliminar" prefWidth="180"
+              style="-fx-background-color:#e53935;-fx-text-fill:white;-fx-font-size:12;"/>
+    </VBox>
+  </left>
+  <center>
+    <VBox>
+      <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
+      <TableView fx:id="tablaFaltas" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colFecha"       text="Fecha"       prefWidth="120"/>
+          <TableColumn fx:id="colTipo"        text="Tipo"        prefWidth="160"/>
+          <TableColumn fx:id="colJustificada" text="Justificada" prefWidth="100"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+      </TableView>
+    </VBox>
+  </center>
+</BorderPane>

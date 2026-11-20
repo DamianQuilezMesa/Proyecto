@@ -1,71 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.4.0</version>
-		<relativePath/> <!-- lookup parent from repository -->
-	</parent>
-	<groupId>com.damianqm</groupId>
-	<artifactId>proyectoIntermodular</artifactId>
-	<packaging>jar</packaging>
-	<version>0.0.1-SNAPSHOT</version>
-	<name>proyectoIntermodular</name>
-	<description>Proyecto intermodular de Damian</description>
-	<url/>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.0</version>
+        <relativePath/>
+    </parent>
 
-	<properties>
-	<!-- <mainClass>com.codetreatise.MainApp</mainClass> -->
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<java.version>21</java.version>
-	</properties>
-	<dependencies>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
+    <groupId>com.damianquilezmesa</groupId>
+    <artifactId>proyectoIntermodularDamianQuilezMesa</artifactId>
+    <packaging>jar</packaging>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>proyectoIntermodular</name>
+    <description>Proyecto Intermodular DAM 2 - Damian Quilez Mesa</description>
 
-		<dependency>
-			<groupId>com.mysql</groupId>
-			<artifactId>mysql-connector-j</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-		
-		<dependency>
-    <groupId>org.openjfx</groupId>
-    <artifactId>javafx-controls</artifactId>
-    <version>21</version>
-</dependency>
-<dependency>
-    <groupId>org.openjfx</groupId>
-    <artifactId>javafx-fxml</artifactId>
-    <version>21</version>
-</dependency>
-	</dependencies>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>21</java.version>
+    </properties>
 
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-			</plugin>
-			<plugin>
-				<groupId>org.openjfx</groupId>
-				<artifactId>javafx-maven-plugin</artifactId>
-				<version>0.0.8</version>
-				<configuration>
-					<mainClass>com.damianqm.proyectoIntermodular.ProyectoIntermodularDamianApplication</mainClass>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
+    <dependencies>
+        <!-- Persistencia -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
 
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Tests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JavaFX -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>21</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>21</version>
+        </dependency>
+        <!-- Necesario para el sistema de ayuda F1 (WebView) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-web</artifactId>
+            <version>21</version>
+        </dependency>
+
+        <!-- Componente propio: campo de contraseña con validación y show/hide -->
+        <dependency>
+            <groupId>com.damianquilezmesa</groupId>
+            <artifactId>campo-password</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!-- PDF: generación de informes exportables -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>1.3.30</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.damianquilezmesa.proyectointermodular.ProyectoIntermodularDamianApplication</mainClass>
+                </configuration>
+            </plugin>
+
+            <!-- Plugin JavaDoc: genera target/site/apidocs -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.3</version>
+                <configuration>
+                    <source>21</source>
+                    <encoding>UTF-8</encoding>
+                    <docencoding>UTF-8</docencoding>
+                    <charset>UTF-8</charset>
+                    <doctitle>Proyecto Intermodular DAM 2 — Damián Quílez Mesa</doctitle>
+                    <windowtitle>API Proyecto Intermodular — Gestión Formaciones en Empresa</windowtitle>
+                    <header><![CDATA[<b>Gestión Formaciones en Empresa</b><br>CIFP La Laboral · DAM 2º · 2025-2026]]></header>
+                    <footer><![CDATA[<i>Damián Quílez Mesa — Proyecto Intermodular DAM 2</i>]]></footer>
+                    <bottom><![CDATA[<small>© 2026 Damián Quílez Mesa. CIFP La Laboral, Gijón. Módulo: Proyecto Intermodular.</small>]]></bottom>
+                    <author>true</author>
+                    <version>true</version>
+                    <use>true</use>
+                    <links>
+                        <link>https://docs.oracle.com/en/java/javase/21/docs/api/</link>
+                        <link>https://javadoc.io/doc/org.springframework/spring-framework-bom/latest/</link>
+                    </links>
+                    <groups>
+                        <group>
+                            <title>Controladores JavaFX</title>
+                            <packages>com.damianquilezmesa.proyectointermodular.controller</packages>
+                        </group>
+                        <group>
+                            <title>Modelo de dominio (Entidades JPA)</title>
+                            <packages>com.damianquilezmesa.proyectointermodular.modelo</packages>
+                        </group>
+                        <group>
+                            <title>Capa de servicios</title>
+                            <packages>com.damianquilezmesa.proyectointermodular.services</packages>
+                        </group>
+                        <group>
+                            <title>Repositorios Spring Data JPA</title>
+                            <packages>com.damianquilezmesa.proyectointermodular.repositorios</packages>
+                        </group>
+                        <group>
+                            <title>Utilidades y configuración</title>
+                            <packages>com.damianquilezmesa.proyectointermodular.util:com.damianquilezmesa.proyectointermodular.config:com.damianquilezmesa.proyectointermodular.view:com.damianquilezmesa.proyectointermodular.exception</packages>
+                        </group>
+                    </groups>
+                    <doclint>none</doclint>
+                    <failOnError>false</failOnError>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

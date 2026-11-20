@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@../styles/Styles.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.damianquilezmesa.proyectointermodular.controller.ValoracionController">
+  <top>
+    <HBox styleClass="background" alignment="CENTER_LEFT" spacing="12">
+      <padding><Insets top="12" bottom="12" left="20" right="16"/></padding>
+      <Label text="Valoración de la Empresa" textFill="WHITE"
+             style="-fx-font-size:17;-fx-font-weight:bold;"/>
+      <HBox HBox.hgrow="ALWAYS"/>
+      <Button text="?" onAction="#mostrarAyuda"
+              style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-weight:bold;-fx-border-color:white;-fx-border-radius:4;-fx-cursor:hand;"/>
+      <Button text="← Volver" onAction="#volver" styleClass="background"
+              textFill="WHITE" style="-fx-border-color:white;-fx-border-radius:4;"/>
+    </HBox>
+  </top>
+  <center>
+    <VBox spacing="14" alignment="TOP_CENTER">
+      <padding><Insets top="28" bottom="28" left="140" right="140"/></padding>
+
+      <Label text="Valora tu experiencia formativa" style="-fx-font-size:15;-fx-font-weight:bold;-fx-text-fill:#1565C0;"/>
+
+      <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Empresa:" style="-fx-font-weight:bold;"/>
+        <Label fx:id="lblEmpresa" style="-fx-text-fill:#1565C0;-fx-font-weight:bold;-fx-font-size:13;"/>
+      </HBox>
+
+      <Label fx:id="lblEstado" wrapText="true" maxWidth="520"
+             style="-fx-font-style:italic;-fx-text-fill:#555;"/>
+
+      <Separator/>
+
+      <GridPane hgap="20" vgap="12" alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints minWidth="220" hgrow="NEVER"/>
+          <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Organización y ambiente de trabajo:" style="-fx-font-weight:bold;"
+               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cbOrganizacion" prefWidth="100"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Aprendizaje obtenido:" style="-fx-font-weight:bold;"
+               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbAprendizaje" prefWidth="100"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Trato recibido del tutor y equipo:" style="-fx-font-weight:bold;"
+               GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cbTrato" prefWidth="100"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Satisfacción general:" style="-fx-font-weight:bold;"
+               GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="cbSatisfaccion" prefWidth="100"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Comentario (opcional):" style="-fx-font-weight:bold;"
+               GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextArea fx:id="txtComentario" prefWidth="280" prefHeight="80" wrapText="true"
+                  promptText="Escribe aquí tu valoración libre…"
+                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+      </GridPane>
+
+      <Separator/>
+
+      <Button fx:id="btnEnviar" text="Enviar valoración" onAction="#enviar"
+              prefWidth="220" prefHeight="38" styleClass="btnGreen">
+        <font><Font name="Segoe UI Bold" size="13"/></font>
+      </Button>
+    </VBox>
+  </center>
+</BorderPane>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import com.damianqm.tarea3adt.componentes.CampoPassword?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@../styles/Styles.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.damianquilezmesa.proyectointermodular.controller.GestionUsuariosController">
+
+  <top>
+    <HBox styleClass="background" alignment="CENTER_LEFT" spacing="20">
+      <padding><Insets top="14" bottom="14" left="20" right="20"/></padding>
+      <Label text="Gestión de Usuarios" style="-fx-text-fill:white;-fx-font-size:18;-fx-font-weight:bold;"/>
+      <HBox HBox.hgrow="ALWAYS"/>
+      <Button text="Volver" onAction="#volver" styleClass="background"
+              style="-fx-text-fill:white;-fx-border-color:white;-fx-border-radius:4;"/>
+            <Button text="?" onAction="#mostrarAyuda" style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-size:16;-fx-font-weight:bold;-fx-border-color:white;-fx-border-radius:50;-fx-min-width:28;-fx-min-height:28;-fx-cursor:hand;" />
+    </HBox>
+  </top>
+
+  <left>
+    <VBox spacing="10" prefWidth="320" styleClass="background">
+      <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+
+      <Label text="Datos del usuario" style="-fx-text-fill:white;-fx-font-size:15;-fx-font-weight:bold;"/>
+
+      <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Id:" style="-fx-text-fill:white;"/>
+        <Label fx:id="lblId" textFill="#ffe082"/>
+      </HBox>
+
+      <Label text="Nombre de usuario" style="-fx-text-fill:white;"/>
+      <TextField fx:id="txtNombreUsuario" promptText="usuario.ejemplo"/>
+
+      <Label text="Nombre" style="-fx-text-fill:white;"/>
+      <TextField fx:id="txtNombre" promptText="Nombre"/>
+
+      <Label text="Apellidos" style="-fx-text-fill:white;"/>
+      <TextField fx:id="txtApellidos" promptText="Apellidos"/>
+
+      <Label text="Email" style="-fx-text-fill:white;"/>
+      <TextField fx:id="txtEmail" promptText="usuario@centro.es"/>
+
+      <Label text="Teléfono" style="-fx-text-fill:white;"/>
+      <TextField fx:id="txtTelefono" promptText="(opcional)"/>
+
+      <Label text="Contraseña" style="-fx-text-fill:white;"/>
+      <CampoPassword fx:id="txtPassword"/>
+
+      <Label text="Rol" style="-fx-text-fill:white;"/>
+      <ComboBox fx:id="cbRol" prefWidth="280" promptText="Selecciona rol"/>
+
+      <CheckBox fx:id="chkActivo" text="Cuenta activa" style="-fx-text-fill:white;" selected="true"/>
+
+      <HBox spacing="10">
+        <Button text="Guardar"   onAction="#guardar"  styleClass="btnGreen" style="-fx-text-fill:white;" prefWidth="100"/>
+        <Button text="Limpiar"   onAction="#limpiar"  prefWidth="90"/>
+        <Button text="Eliminar"  onAction="#eliminar" prefWidth="100"
+                style="-fx-background-color:#C62828;-fx-text-fill:white;"/>
+      </HBox>
+    </VBox>
+  </left>
+
+  <center>
+    <VBox spacing="10">
+      <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+      <Label text="Usuarios registrados" style="-fx-font-size:14;-fx-font-weight:bold;"/>
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colId" text="Id" prefWidth="50"/>
+          <TableColumn fx:id="colNombreUsuario" text="Usuario" prefWidth="130"/>
+          <TableColumn fx:id="colNombre" text="Nombre completo" prefWidth="180"/>
+          <TableColumn fx:id="colEmail" text="Email" prefWidth="170"/>
+          <TableColumn fx:id="colRol" text="Rol" prefWidth="110"/>
+          <TableColumn fx:id="colActivo" text="Activo" prefWidth="60"/>
+        </columns>
+      </TableView>
+    </VBox>
+  </center>
+</BorderPane>

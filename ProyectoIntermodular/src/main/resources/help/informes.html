@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ayuda — Informes</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Tahoma,sans-serif;margin:0;padding:24px 30px 36px;color:#1a1a1a;font-size:14px;line-height:1.75;background:#fff}
+h1{font-size:19px;color:#0d47a1;border-bottom:2px solid #1565c0;padding-bottom:8px;margin:0 0 18px}
+h2{font-size:12px;font-weight:700;color:#1565c0;margin:22px 0 5px;text-transform:uppercase;letter-spacing:.06em}
+p{margin:0 0 9px}ul,ol{margin:3px 0 10px;padding-left:20px}li{margin-bottom:3px}b{color:#0d47a1}
+.tip{background:#e3f2fd;border-left:4px solid #1565c0;padding:9px 14px;margin:12px 0;border-radius:0 3px 3px 0}
+.ok{background:#e8f5e9;border-left:4px solid #2e7d32;padding:9px 14px;margin:12px 0;border-radius:0 3px 3px 0}
+kbd{background:#f0f0f0;border:1px solid #bbb;border-radius:3px;padding:1px 6px;font-size:12px;font-family:monospace}
+.pie{color:#999;font-size:11px;margin-top:28px;padding-top:10px;border-top:1px solid #eee}
+.ruta{background:#f5f5f5;border:1px solid #ddd;border-radius:3px;padding:6px 10px;font-family:monospace;font-size:12px;margin:6px 0;}
+</style>
+</head>
+<body>
+<h1>Informes y Exportación PDF</h1>
+<p>Desde aquí puedes generar documentos PDF con los datos de seguimiento de las formaciones. Los PDF se abren automáticamente con el visor predeterminado del ordenador y se guardan en la carpeta <b>informes/</b> dentro del proyecto.</p>
+
+<h2>Dónde se guardan los PDF</h2>
+<p>Todos los informes generados se almacenan automáticamente en:</p>
+<div class="ruta">&lt;carpeta del proyecto&gt;/informes/</div>
+<p>El nombre del fichero incluye el tipo de informe, el nombre del estudiante o tutor y la fecha y hora de generación, por ejemplo:</p>
+<div class="ruta">seguimiento_Juan_Garcia_20260518_153042.pdf</div>
+<div class="ruta">resumen_grupo_Luis_de_Blas_20260518_160015.pdf</div>
+<p>Los ficheros se acumulan en esa carpeta y no se borran automáticamente. Puedes eliminarlos manualmente cuando ya no los necesites.</p>
+
+<h2>Informe individual de seguimiento</h2>
+<p>Genera un informe completo de una formación concreta. Incluye:</p>
+<ul>
+<li>Datos del estudiante (nombre, DNI, email).</li>
+<li>Datos de la empresa (nombre, CIF, dirección, sector).</li>
+<li>Tutores asignados con sus datos de contacto.</li>
+<li>Fechas y periodo formativo.</li>
+<li>Resumen de faltas (total, justificadas, sin justificar) con el detalle de cada una.</li>
+<li>Calificación final y observaciones del tutor de empresa.</li>
+<li>Valoración del estudiante sobre la empresa (si la ha enviado).</li>
+</ul>
+<p>Para generarlo: selecciona una fila de la tabla y pulsa <b>Informe individual</b>.</p>
+
+<h2>Resumen de grupo</h2>
+<p>Disponible solo para <b>Tutor Docente</b> y <b>Administrador</b>. Genera una tabla consolidada de todos los alumnos visibles con empresa, fechas, total de faltas y calificación, seguida de estadísticas del grupo.</p>
+<p>Para generarlo: pulsa <b>Resumen de grupo</b> (no hace falta seleccionar ninguna fila).</p>
+
+<div class="ok">El informe se abre automáticamente al generarse. Si el visor no se abre, la ruta exacta del fichero se muestra en el mensaje de confirmación para que puedas abrirlo manualmente.</div>
+
+<div class="tip">Genera el resumen de grupo antes de las reuniones de coordinación para tener un visión rápida del estado de todas las formaciones.</div>
+
+<p class="pie">Sistema de Gestión de Formaciones en Empresa · CIFP La Laboral · DAM 2025–2026</p>
+</body>
+</html>

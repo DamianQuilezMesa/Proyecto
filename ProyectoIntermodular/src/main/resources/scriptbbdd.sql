@@ -1,0 +1,34 @@
+-- =====================================================
+-- Script de referencia — Proyecto Intermodular DAM 2º
+-- Damián Quílez Mesa
+-- =====================================================
+-- NOTA: Este script es solo de referencia. La aplicación crea
+-- la base de datos y las tablas automáticamente al arrancar
+-- (Hibernate ddl-auto=update + createDatabaseIfNotExist=true),
+-- y los datos de muestra se insertan desde DataInitializer.java
+-- la primera vez que se ejecuta con la BD vacía.
+--
+-- Para resetear los datos de muestra:
+--   TRUNCATE TABLE falta_asistencia;
+--   TRUNCATE TABLE formacion_empresa;
+--   DELETE FROM tutor_empresa; DELETE FROM estudiante;
+--   DELETE FROM tutor_docente;
+--   DELETE FROM usuario;
+--   DELETE FROM empresa;
+--   DELETE FROM grupo;
+--   DELETE FROM ciclo;
+--   DELETE FROM curso_academico;
+-- Y volver a arrancar la aplicación.
+-- =====================================================
+
+-- Credenciales rápidas de prueba:
+--   admin        / admin     (Administrador — vía application.properties)
+--   profe.luis   / profe123  (Tutor Docente)
+--   profe.ana    / profe123  (Tutor Docente)
+--   tempresa.1   / emp123    (Tutor de Empresa — ACME Software)
+--   tempresa.2   / emp123    (Tutor de Empresa — GlobalTec)
+--   tempresa.3   / emp123    (Tutor de Empresa — Datos del Norte)
+--   alumno.1     / alum123   (Estudiante — Damián Quílez)
+--   alumno.2     / alum123   (Estudiante — Lucía Fernández)
+--   alumno.3     / alum123   (Estudiante — Pablo Rodríguez)
+-- =====================================================

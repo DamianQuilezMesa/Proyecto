@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@../styles/Styles.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.damianquilezmesa.proyectointermodular.controller.PanelEstudianteController">
+  <top>
+    <HBox styleClass="background" alignment="CENTER_LEFT" spacing="20">
+      <padding><Insets top="14" bottom="14" left="20" right="20"/></padding>
+      <Label text="Panel Estudiante" textFill="WHITE" style="-fx-font-size:18;-fx-font-weight:bold;"/>
+      <HBox HBox.hgrow="ALWAYS"/>
+      <Label fx:id="lblBienvenida" textFill="#cce5ff" style="-fx-font-size:13;"/>
+      <Button text="?" onAction="#mostrarAyuda"
+              style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-size:16;-fx-font-weight:bold;-fx-border-color:white;-fx-border-radius:50;-fx-min-width:28;-fx-min-height:28;-fx-cursor:hand;"/>
+      <Button text="Cerrar sesión" onAction="#logout" styleClass="background"
+              textFill="WHITE" style="-fx-border-color:white;-fx-border-radius:4;"/>
+    </HBox>
+  </top>
+  <center>
+    <VBox spacing="16" alignment="TOP_CENTER">
+      <padding><Insets top="24" bottom="20" left="60" right="60"/></padding>
+      <Label text="Mi Formación en Empresa"
+             style="-fx-font-size:15;-fx-font-weight:bold;-fx-text-fill:#1565C0;"/>
+      <GridPane hgap="20" vgap="10">
+        <columnConstraints>
+          <ColumnConstraints minWidth="180" hgrow="NEVER"/>
+          <ColumnConstraints hgrow="ALWAYS"/>
+          <ColumnConstraints minWidth="180" hgrow="NEVER"/>
+          <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Empresa:"              style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="lblEmpresa"                                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Dirección empresa:"   style="-fx-font-weight:bold;" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Label fx:id="lblDireccionEmpresa"                                 GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Tutor de empresa:"    style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="lblTutorEmpresa"                                     GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Email tutor empresa:" style="-fx-font-weight:bold;" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <Label fx:id="lblEmailTutorEmpresa"                                GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Tutor docente:"       style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="lblTutorDocente"                                     GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Email tutor docente:" style="-fx-font-weight:bold;" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <Label fx:id="lblEmailTutorDocente"                                GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <Label text="Inicio:"              style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="lblFechaInicio"                                      GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Fin:"                 style="-fx-font-weight:bold;" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <Label fx:id="lblFechaFin"                                         GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+        <Label text="Período:"             style="-fx-font-weight:bold;" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Label fx:id="lblFechas"                                           GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <Label text="Calificación:"        style="-fx-font-weight:bold;" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <Label fx:id="lblCalificacion"                                     GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+      </GridPane>
+      <Separator/>
+      <HBox spacing="12" alignment="CENTER">
+        <Button text="Mis _Faltas"         onAction="#irMisFaltas"    mnemonicParsing="true"
+                prefWidth="200" prefHeight="36" styleClass="btnGreen" textFill="WHITE">
+          <font><Font name="Segoe UI" size="13"/></font>
+        </Button>
+        <Button text="_Valorar empresa"    onAction="#irValoracion"   mnemonicParsing="true"
+                prefWidth="200" prefHeight="36"
+                style="-fx-background-color:#2E7D32;-fx-text-fill:white;-fx-background-radius:4;-fx-cursor:hand;">
+          <font><Font name="Segoe UI" size="13"/></font>
+        </Button>
+        <Button text="Mi _Perfil"          onAction="#irMiPerfil"     mnemonicParsing="true"
+                prefWidth="140" prefHeight="36"
+                style="-fx-background-color:#1565C0;-fx-text-fill:white;-fx-background-radius:4;-fx-cursor:hand;">
+          <font><Font name="Segoe UI" size="13"/></font>
+        </Button>
+      </HBox>
+    </VBox>
+  </center>
+</BorderPane>
